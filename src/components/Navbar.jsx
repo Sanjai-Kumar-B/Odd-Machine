@@ -37,9 +37,7 @@ const Navbar = () => {
                             <a href="#" className="flex items-center gap-2.5 group/logo hover:opacity-100 opacity-90 transition-opacity">
                                 <div className="relative flex items-center justify-center">
                                     <div className="absolute inset-0 bg-white/20 blur-sm rounded-full opacity-0 group-hover/logo:opacity-100 transition-opacity"></div>
-                                    <svg className="w-5 h-5 text-white relative z-10" viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
-                                    </svg>
+                                    <img src="/Nxra_logo1.svg" alt="NXRA" className="w-8 h-8 object-contain relative z-10" />
                                 </div>
                                 <span className="text-white font-syne font-bold text-lg tracking-wide">NXRA INSIGHTS</span>
                             </a>

@@ -1,4 +1,5 @@
 import React from 'react';
+import MetallicLogo from './MetallicLogo';
 
 const ContactForm = () => {
     return (
@@ -18,7 +19,8 @@ const ContactForm = () => {
                         </h2>
                         <p className="text-gray-600 mb-12 text-lg max-w-md leading-relaxed">
                             <span className="text-red-500 mr-2">*</span>
-                            Whether you have a question, or want to discuss a potential project, our team at AIXOR is here to help. Please fill out the form below!!!
+                            Whether you have a question or want to discuss a potential project, the team at NXRA Insights is here to help.
+                            Please share a few details below, and we’ll get back to you shortly.
                         </p>
                     </div>
 
@@ -72,15 +74,10 @@ const ContactForm = () => {
                     </form>
                 </div>
 
-                {/* Right Column: Abstract Visual */}
+                {/* Right Column: Abstract Visual - Replaced by Black Metallic Logo */}
                 <div className="relative flex justify-center items-center h-full min-h-[500px]">
-                    {/* Abstract "Blob" simulation using border-radius and shadows */}
-                    <div className="relative w-[80%] aspect-square">
-                        <div className="absolute inset-0 bg-gradient-to-br from-[#1a1a1a] to-black rounded-[40%_60%_70%_30%/40%_50%_60%_50%] animate-[flow_10s_ease-in-out_infinite] blur-sm shadow-[inset_-20px_-20px_50px_rgba(255,255,255,0.05),inset_20px_20px_50px_rgba(0,0,0,1)] ring-1 ring-white/5"></div>
-
-                        {/* Inner highlights for "3D" feel */}
-                        <div className="absolute top-[20%] left-[20%] w-[30%] h-[30%] bg-white/5 rounded-full blur-2xl opacity-60"></div>
-                        <div className="absolute bottom-[20%] right-[20%] w-[40%] h-[40%] bg-black/80 rounded-full blur-xl"></div>
+                    <div className="w-full max-w-lg scale-125">
+                        <MetallicLogo variant="black" />
                     </div>
                 </div>
 

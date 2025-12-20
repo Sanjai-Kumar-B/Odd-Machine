@@ -31,12 +31,22 @@ const teamMembers = [
         name: "Lilli Math",
         role: "Client Manager",
         image: "https://images.unsplash.com/photo-1531123414780-f74242c2b052?auto=format&fit=crop&q=80&w=400"
+    },
+    {
+        name: "Marcus Ray",
+        role: "Frontend Developer",
+        image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=400"
+    },
+    {
+        name: "Sarah Lin",
+        role: "UX Researcher",
+        image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400"
     }
 ];
 
 const SocialButton = () => (
-    <button className="w-10 h-10 rounded-xl bg-black/5 border border-black/10 flex items-center justify-center text-black/50 hover:text-black hover:bg-black/10 hover:border-black/20 transition-all duration-300">
-        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+    <button className="w-8 h-8 rounded-lg bg-black/5 border border-black/10 flex items-center justify-center text-black/50 hover:text-black hover:bg-black/10 hover:border-black/20 transition-all duration-300">
+        <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
         </svg>
     </button>
@@ -70,7 +80,7 @@ const TeamSection = () => {
 
 
                 {/* Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     {teamMembers.map((member, index) => (
                         <motion.div
                             key={index}
@@ -78,28 +88,29 @@ const TeamSection = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: index * 0.1, duration: 0.5 }}
-                            className="bg-white border border-transparent shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-3xl p-6 flex items-center justify-between gap-4 group hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
+                            className="bg-white border border-transparent shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-2xl p-4 flex flex-col-reverse justify-between gap-4 group hover:shadow-2xl hover:-translate-y-1 transition-all duration-300" // Changed for compactness
 
                         >
-                            <div className="flex flex-col h-full justify-between py-2">
+                            <div className="flex flex-row items-end justify-between w-full">
                                 <div>
-                                    <h3 className="text-black font-medium text-lg mb-1">{member.name}</h3>
-                                    <p className="text-gray-600 text-sm">{member.role}</p>
+                                    <h3 className="text-black font-medium text-base mb-0.5">{member.name}</h3>
+                                    <p className="text-gray-500 text-xs">{member.role}</p>
                                 </div>
 
-                                <div className="flex gap-2 mt-6">
+                                <div className="flex gap-1.5">
                                     <SocialButton />
                                     <SocialButton />
                                     <SocialButton />
                                 </div>
                             </div>
 
-                            <div className="w-24 h-32 md:w-32 md:h-36 rounded-2xl overflow-hidden shrink-0 border border-white/5">
+                            <div className="w-full aspect-[4/3] rounded-xl overflow-hidden shrink-0 border border-black/5 relative">
                                 <img
                                     src={member.image}
                                     alt={member.name}
-                                    className="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-110"
+                                    className="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500 transform group-hover:scale-105"
                                 />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                             </div>
                         </motion.div>
                     ))}

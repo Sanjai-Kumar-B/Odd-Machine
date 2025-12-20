@@ -42,7 +42,7 @@ const Footer = () => {
 
                         <div className="space-y-2 mb-12">
                             <a href="tel:+840123456789" className="block text-3xl md:text-4xl font-display font-light hover:text-gray-300 transition-colors">
-                                (+84) 0123456789
+                                (+91) 9442608026
                             </a>
                             <a href="mailto:nxrainsights@gmail.com" className="block text-xl md:text-3xl font-display font-light text-gray-400 hover:text-white transition-colors">
                                 nxrainsights@gmail.com

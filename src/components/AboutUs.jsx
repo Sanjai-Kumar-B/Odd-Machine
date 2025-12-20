@@ -6,30 +6,31 @@ const stats = [
         id: 1,
         label: 'Engineering Hours Invested',
         value: '5k+',
-        image: 'https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&q=80&w=600',
+        image: 'https://images.unsplash.com/photo-1555099962-4199c345e5dd?auto=format&fit=crop&q=80&w=800',
         type: 'image'
     },
     {
         id: 2,
         label: 'Code & Design Iterations',
         value: '1k+',
-        type: 'dark'
+        image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&q=80&w=800',
+        type: 'image'
     },
     {
         id: 3,
         label: 'Tools & Frameworks Explored',
         value: '25+',
-        image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=600',
+        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800',
         type: 'image'
     },
     {
         id: 4,
         label: 'Systems Tested Under Load',
         value: '100+',
-        type: 'dark'
+        image: 'https://images.unsplash.com/photo-1544197150-b99a580bbcbf?auto=format&fit=crop&q=80&w=800',
+        type: 'image'
     }
 ];
-
 const AboutUs = () => {
     return (
         <section className="bg-black py-24 px-6 md:px-12 relative overflow-hidden">
