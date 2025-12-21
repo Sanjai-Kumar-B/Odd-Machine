@@ -17,7 +17,7 @@ const HeroSection = () => {
                     duration: 0.6,
                     ease: [0.16, 1, 0.3, 1]
                 }}
-                className="relative w-full max-w-7xl mx-auto h-[80vh] flex flex-col md:block z-10"
+                className="relative w-full max-w-7xl mx-auto min-h-[60vh] md:h-[80vh] flex flex-col md:block z-10"
             >
                 <div className="flex absolute inset-0 items-center justify-center z-0 pointer-events-none md:-translate-x-[15%]">
                     <div className="pointer-events-auto scale-150 w-full md:w-[90%] max-w-none opacity-40 md:opacity-80">

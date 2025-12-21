@@ -12,32 +12,17 @@ const Footer = () => {
     );
 
     return (
-        <footer className="relative bg-black text-white pt-24 overflow-hidden">
+        <footer className="relative bg-black text-white pt-16 md:pt-24 overflow-hidden">
             {/* Noise Texture */}
             <div className="absolute inset-0 bg-noise opacity-[0.03] pointer-events-none z-10 mix-blend-overlay"></div>
 
             <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-20">
 
                 {/* Main 3-Column Content */}
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 mb-32">
+                <div className="grid grid-cols-2 md:grid-cols-12 gap-y-12 gap-x-4 md:gap-8 mb-16 md:mb-32">
 
-                    {/* Left: Company Links */}
-                    <div className="md:col-span-3">
-                        <h4 className="text-gray-500 text-sm font-medium tracking-widest mb-8 uppercase">Company</h4>
-                        <ul className="space-y-4">
-                            {companyLinks.map((link) => (
-                                <li key={link}>
-                                    <a href="#" className="group flex items-center gap-2 text-sm font-medium text-white hover:text-gray-300 transition-colors uppercase">
-                                        <ArrowIcon />
-                                        {link}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    {/* Center: Contact & CTA */}
-                    <div className="md:col-span-6 text-center flex flex-col items-center">
+                    {/* Center: Contact & CTA (Mobile: Order 1, Full Width) */}
+                    <div className="col-span-2 md:col-span-6 order-1 md:order-2 text-center flex flex-col items-center">
                         <h4 className="text-gray-500 text-sm font-medium tracking-widest mb-8 uppercase">Reach out to us</h4>
 
                         <div className="space-y-2 mb-12">
@@ -50,8 +35,8 @@ const Footer = () => {
                         </div>
                     </div>
 
-                    {/* Right: Social Links */}
-                    <div className="md:col-span-3 text-left md:text-right">
+                    {/* Right: Social Links (Mobile: Order 2, Left Side) */}
+                    <div className="col-span-1 md:col-span-3 order-2 md:order-3 text-left md:text-right">
                         <h4 className="text-gray-500 text-sm font-medium tracking-widest mb-8 uppercase">Socials</h4>
                         <ul className="space-y-4 flex flex-col items-start md:items-end">
                             {socialLinks.map((link) => (
@@ -64,6 +49,24 @@ const Footer = () => {
                             ))}
                         </ul>
                     </div>
+
+                    {/* Left: Company Links (Mobile: Order 3, Right Side) */}
+                    <div className="col-span-1 md:col-span-3 order-3 md:order-1 text-right md:text-left">
+                        <h4 className="text-gray-500 text-sm font-medium tracking-widest mb-8 uppercase">Company</h4>
+                        <ul className="space-y-4 flex flex-col items-end md:items-start">
+                            {/* Note: changed items-start to items-end for mobile right alignment */}
+                            {companyLinks.map((link) => (
+                                <li key={link}>
+                                    <a href="#" className="group flex items-center gap-2 text-sm font-medium text-white hover:text-gray-300 transition-colors uppercase flex-row-reverse md:flex-row">
+                                        {/* Note: reversed flex direction for mobile right alignment arrow */}
+                                        <ArrowIcon />
+                                        {link}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
                 </div>
 
                 {/* Bottom Bar */}

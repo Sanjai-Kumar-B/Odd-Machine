@@ -1,6 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
+import SectionWrapper from './common/SectionWrapper';
+
 const PhilosophySection = () => {
     // Container that orchestrates the stagger
     const containerVariants = {
@@ -31,8 +33,8 @@ const PhilosophySection = () => {
     };
 
     return (
-        <section className="py-24 px-6 md:px-12 bg-black text-white relative overflow-hidden min-h-[90vh] flex items-center">
-            <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
+        <SectionWrapper className="bg-black text-white min-h-0 md:min-h-[90vh] flex items-center" withNoise={false}>
+            <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
 
                 {/* Left Side – Credibility & Experience */}
                 <div className="flex flex-col justify-between space-y-12 lg:space-y-0 h-full">
@@ -115,7 +117,7 @@ const PhilosophySection = () => {
                 </motion.div>
 
             </div>
-        </section>
+        </SectionWrapper>
     );
 };
 

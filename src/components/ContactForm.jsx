@@ -1,14 +1,12 @@
 import React from 'react';
 import MetallicLogo from './MetallicLogo';
 
+import SectionWrapper from './common/SectionWrapper';
+
 const ContactForm = () => {
     return (
-        <section className="bg-gradient-to-b from-white via-white via-30% to-black py-24 px-6 md:px-12 relative overflow-hidden" id="contact">
-
-
-
-            <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
-
+        <SectionWrapper className="bg-gradient-to-b from-white via-white via-30% to-black" id="contact" withNoise={false}>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
 
                 {/* Left Column: Form */}
                 <div className="relative z-10">
@@ -90,7 +88,7 @@ const ContactForm = () => {
     67% { border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; }
 }
 `}</style>
-        </section>
+        </SectionWrapper>
     );
 };
 

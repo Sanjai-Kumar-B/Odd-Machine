@@ -31,7 +31,7 @@ const LogoMarquee = () => {
     ];
 
     return (
-        <div className="w-full py-24 bg-black relative overflow-hidden">
+        <div className="w-full py-8 md:py-24 bg-black relative overflow-hidden">
             <div className="max-w-[100vw]">
                 {/* Scrolling Track */}
                 <motion.div

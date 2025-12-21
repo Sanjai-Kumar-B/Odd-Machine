@@ -31,12 +31,14 @@ const services = [
     }
 ];
 
+import SectionWrapper from './common/SectionWrapper';
+
 const ServicesSection = () => {
     const [activeId, setActiveId] = useState("02"); // Default active item (Middle one usually looks balanced)
 
     return (
-        <section className="bg-white py-24 relative overflow-hidden" id="services">
-            <div className="max-w-7xl mx-auto px-6 md:px-12 mb-16 text-center">
+        <SectionWrapper className="bg-white" id="services">
+            <div className="mb-16 text-center">
                 <motion.div
                     initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -53,8 +55,8 @@ const ServicesSection = () => {
             </div>
 
             {/* Accordion Container */}
-            <div className="max-w-7xl mx-auto px-6 md:px-12">
-                <div className="h-[600px] flex flex-col md:flex-row bg-black rounded-3xl overflow-hidden shadow-2xl">
+            <div className="">
+                <div className="h-auto md:h-[600px] flex flex-col md:flex-row bg-black rounded-3xl overflow-hidden shadow-2xl">
                     {services.map((service) => {
                         const isActive = activeId === service.id;
 
@@ -148,7 +150,7 @@ const ServicesSection = () => {
                     })}
                 </div>
             </div>
-        </section>
+        </SectionWrapper>
     );
 };
 

@@ -94,6 +94,8 @@ const TestimonialColumn = ({ items, duration, reverse }) => (
     </div>
 );
 
+import SectionWrapper from './common/SectionWrapper';
+
 const Testimonials = () => {
     // Split data into 3 columns
     const col1 = [testimonials[0], testimonials[3], testimonials[6]];
@@ -101,33 +103,31 @@ const Testimonials = () => {
     const col3 = [testimonials[2], testimonials[5], testimonials[8]];
 
     return (
-        <section className="bg-white py-24 px-6 md:px-12 border-b border-gray-200 overflow-hidden relative" id="testimonials">
-            <div className="max-w-7xl mx-auto">
-                <div className="text-center mb-16 px-4">
-                    <span className="text-sm font-medium text-purple-600 tracking-widest uppercase mb-4 block">
-                        Testimonials
-                    </span>
-                    <h2 className="text-4xl md:text-5xl font-display text-black">
-                        What our users <span className="text-gray-400 italic">say</span>
-                    </h2>
-                </div>
+        <SectionWrapper className="bg-white border-b border-gray-200" id="testimonials">
+            <div className="text-center mb-16 px-4">
+                <span className="text-sm font-medium text-purple-600 tracking-widest uppercase mb-4 block">
+                    Testimonials
+                </span>
+                <h2 className="text-4xl md:text-5xl font-display text-black">
+                    What our users <span className="text-gray-400 italic">say</span>
+                </h2>
+            </div>
 
-                {/* Marquee Container with Gradient Mask */}
-                <div
-                    className="relative h-[600px] overflow-hidden"
-                    style={{
-                        maskImage: 'linear-gradient(to bottom, transparent, black 10%, black 90%, transparent)',
-                        WebkitMaskImage: 'linear-gradient(to bottom, transparent, black 10%, black 90%, transparent)'
-                    }}
-                >
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <TestimonialColumn items={col1} duration={45} />
-                        <TestimonialColumn items={col2} duration={50} reverse />
-                        <TestimonialColumn items={col3} duration={48} />
-                    </div>
+            {/* Marquee Container with Gradient Mask */}
+            <div
+                className="relative h-[600px] overflow-hidden"
+                style={{
+                    maskImage: 'linear-gradient(to bottom, transparent, black 10%, black 90%, transparent)',
+                    WebkitMaskImage: 'linear-gradient(to bottom, transparent, black 10%, black 90%, transparent)'
+                }}
+            >
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <TestimonialColumn items={col1} duration={45} />
+                    <TestimonialColumn items={col2} duration={50} reverse />
+                    <TestimonialColumn items={col3} duration={48} />
                 </div>
             </div>
-        </section>
+        </SectionWrapper>
     );
 };
 
