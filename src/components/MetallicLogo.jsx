@@ -2,7 +2,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 // Explicitly importing the logo ensures the public asset is correctly resolved in all build environments
-import nxraLogo from '/Nxra_logo1.svg';
+const nxraLogo = '/Nxra_logo1.svg';
 
 const MetallicLogo = ({ variant = 'default' }) => {
 
