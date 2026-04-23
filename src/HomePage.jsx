@@ -45,7 +45,7 @@ const HomePage = () => {
 
             <Testimonials />
 
-            <TeamSection />
+            {/* <TeamSection /> */}
 
             <FAQSection />
 

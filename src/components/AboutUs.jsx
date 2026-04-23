@@ -28,7 +28,7 @@ const stats = [
         id: 4,
         label: 'Systems Tested Under Load',
         value: '100+',
-        image: 'https://images.unsplash.com/photo-1544197150-b99a580bbcbf?auto=format&fit=crop&q=80&w=800',
+        image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=800',
         type: 'image'
     }
 ];
@@ -44,7 +44,7 @@ const AboutUs = () => {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
+                    transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                     className="text-4xl md:text-6xl font-display text-white mb-4"
                 >
                     Focused execution. Real progress. <span className="text-gray-400 block mt-2">Consistent results</span>
@@ -61,7 +61,7 @@ const AboutUs = () => {
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: index * 0.1 }}
+                        transition={{ duration: 0.8, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
                         className={`relative overflow-hidden group rounded-[32px] aspect-square flex flex-col justify-between p-8 border border-white/5 transition-transform duration-500 hover:-translate-y-2
                 ${index % 2 === 0 ? 'lg:mt-12' : ''}
               `}

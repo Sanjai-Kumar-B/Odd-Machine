@@ -22,11 +22,11 @@ const services = [
     },
     {
         id: "03",
-        title: "Digital Marketing",
-        description: "Data-driven digital strategies that help brands grow sustainably. We combine strategy, content, and performance marketing to drive measurable outcomes.",
-        detailsTitle: "Includes:",
-        details: "SEO · Paid Ads · Content · Analytics",
-        hoverLine: "Marketing → Driven by data, not guesses",
+        title: "Custom Industry Softwares",
+        description: "Tailored software solutions engineered to solve specific industry challenges. We develop robust, scalable applications that streamline your unique business operations.",
+        detailsTitle: "Domains:",
+        details: "ERP · CRM · SAAS · Automation",
+        hoverLine: "Software → Tailored for your industry",
         image: "https://images.unsplash.com/photo-1533750516457-a7f992034fec?q=80&w=1506&auto=format&fit=crop"
     }
 ];
@@ -43,7 +43,7 @@ const ServicesSection = () => {
                     initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 >
                     <h2 className="text-4xl md:text-5xl font-display font-medium text-black mb-6">
                         What We Do Best
