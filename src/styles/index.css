@@ -7,13 +7,23 @@
   --font-syne: "Syne", system-ui, sans-serif;
   --font-space: "Space Grotesk", system-ui, sans-serif;
 
+  /* Primary Brand Colours */
   --color-background: #000000;
-  --color-surface: #0a0a0a;
-  --color-surface-hover: #111111;
-  --color-border: rgba(255, 255, 255, 0.1);
+  --color-black: #000000;
   --color-primary: #ffffff;
+  --color-white: #ffffff;
+  --color-accent: #ccfc0a;
+  --color-lime: #ccfc0a;
+  --color-accent-hover: #b3de09;
+
+  /* Supporting Colours */
+  --color-surface: #0a0a0a;
+  --color-charcoal: #111111;
+  --color-surface-hover: #111111;
+  --color-graphite: #252525;
   --color-secondary: #a3a3a3;
-  --color-accent: #6366f1;
+  --color-light-grey: #e5e5e5;
+  --color-border: rgba(255, 255, 255, 0.1);
 
   --radius-card: 2rem;
   --radius-pill: 9999px;

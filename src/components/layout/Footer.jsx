@@ -1,12 +1,27 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const Footer = () => {
-    const companyLinks = ['About Us', 'Members', 'Stories', 'Projects'];
+const Footer = ({ onNavigate }) => {
+    const companyLinks = [
+        { label: 'About Us', href: '#services' },
+        { label: 'Members', href: '#testimonials' },
+        { label: 'Stories', href: '#projects' },
+        { label: 'Projects', href: '/projects', isRoute: true },
+    ];
     const socialLinks = ['Instagram', 'Twitter', 'Behance', 'Dribbble'];
 
+    const handleCompanyClick = (e, item) => {
+        if (!onNavigate) return;
+        e.preventDefault();
+        if (item.isRoute) {
+            onNavigate(item.href);
+        } else {
+            onNavigate('/', item.href);
+        }
+    };
+
     const ArrowIcon = () => (
-        <svg className="w-3 h-3 text-gray-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <svg className="w-3 h-3 text-gray-500 group-hover:text-[#ccfc0a] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 17L17 7M17 7H7M17 7V17" />
         </svg>
     );
@@ -29,8 +44,8 @@ const Footer = () => {
                             <a href="tel:+840123456789" className="block text-3xl md:text-4xl font-display font-light hover:text-gray-300 transition-colors">
                                 (+91) 9442608026
                             </a>
-                            <a href="mailto:nxrainsights@gmail.com" className="block text-xl md:text-3xl font-display font-light text-gray-400 hover:text-white transition-colors">
-                                nxrainsights@gmail.com
+                            <a href="mailto:oddmachine@gmail.com" className="block text-xl md:text-3xl font-display font-light text-gray-400 hover:text-[#ccfc0a] transition-colors">
+                                oddmachine@gmail.com
                             </a>
                         </div>
                     </div>
@@ -55,12 +70,16 @@ const Footer = () => {
                         <h4 className="text-gray-500 text-sm font-medium tracking-widest mb-8 uppercase">Company</h4>
                         <ul className="space-y-4 flex flex-col items-end md:items-start">
                             {/* Note: changed items-start to items-end for mobile right alignment */}
-                            {companyLinks.map((link) => (
-                                <li key={link}>
-                                    <a href="#" className="group flex items-center gap-2 text-sm font-medium text-white hover:text-gray-300 transition-colors uppercase flex-row-reverse md:flex-row">
+                            {companyLinks.map((item) => (
+                                <li key={item.label}>
+                                    <a
+                                        href={item.href}
+                                        onClick={(e) => handleCompanyClick(e, item)}
+                                        className="group flex items-center gap-2 text-sm font-medium text-white hover:text-gray-300 transition-colors uppercase flex-row-reverse md:flex-row"
+                                    >
                                         {/* Note: reversed flex direction for mobile right alignment arrow */}
                                         <ArrowIcon />
-                                        {link}
+                                        {item.label}
                                     </a>
                                 </li>
                             ))}
@@ -78,8 +97,8 @@ const Footer = () => {
 
             {/* Massive Background Text */}
             <div className="absolute bottom-[-5%] left-1/2 -translate-x-1/2 w-full text-center pointer-events-none select-none z-10 leading-none">
-                <span className="block text-[24vw] font-bold tracking-tighter text-white/5 opacity-50 bg-gradient-to-b from-white/10 to-transparent bg-clip-text text-transparent">
-                    NXRA
+                <span className="block text-[14vw] font-bold tracking-tighter text-white/5 opacity-50 bg-gradient-to-b from-white/10 to-transparent bg-clip-text text-transparent whitespace-nowrap">
+                    ODD MACHINE
                 </span>
             </div>
         </footer>

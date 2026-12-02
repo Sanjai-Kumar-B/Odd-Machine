@@ -2,9 +2,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 // Explicitly importing the logo ensures the public asset is correctly resolved in all build environments
-const nxraLogo = '/Nxra_logo1.svg';
+const logoSvg = '/odd-machine-emblem.svg';
 
-const MetallicLogo = ({ variant = 'default' }) => {
+const MetallicLogo = ({ variant = 'default', src = logoSvg }) => {
 
     // Gradient definitions
     const gradients = {
@@ -52,11 +52,11 @@ const MetallicLogo = ({ variant = 'default' }) => {
             <div
                 className="relative w-full aspect-[16/9]"
                 style={{
-                    maskImage: `url("${nxraLogo}")`,
+                    maskImage: `url("${src}")`,
                     maskRepeat: 'no-repeat',
                     maskPosition: 'center',
                     maskSize: 'contain',
-                    WebkitMaskImage: `url("${nxraLogo}")`,
+                    WebkitMaskImage: `url("${src}")`,
                     WebkitMaskRepeat: 'no-repeat',
                     WebkitMaskPosition: 'center',
                     WebkitMaskSize: 'contain'

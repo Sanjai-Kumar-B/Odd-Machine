@@ -1,10 +1,10 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import HomePage from './HomePage'
-import './style.css'
+import App from './App'
+import './styles/index.css'
 
 ReactDOM.createRoot(document.getElementById('app')).render(
     <React.StrictMode>
-        <HomePage />
+        <App />
     </React.StrictMode>,
 )

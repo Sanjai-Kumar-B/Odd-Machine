@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-import SectionWrapper from './common/SectionWrapper';
+import SectionWrapper from '../common/SectionWrapper';
 
 const PhilosophySection = () => {
     // Container that orchestrates the stagger
@@ -56,7 +56,7 @@ const PhilosophySection = () => {
                         <blockquote className="text-secondary text-base leading-relaxed italic">
                             “We don’t start with tools or trends. We start with the problem, the constraints, and the outcome that actually matters.”
                         </blockquote>
-                        <p className="text-secondary text-sm font-medium">— NXRA Insights Team</p>
+                        <p className="text-secondary text-sm font-medium">— ODD MACHINE Team</p>
                     </motion.div>
 
                     {/* Bottom Left: Built With Intent */}
@@ -111,7 +111,7 @@ const PhilosophySection = () => {
 
                     {/* 5. Paragraph */}
                     <motion.p variants={itemVariants} className="text-secondary text-base md:text-lg leading-relaxed max-w-xl">
-                        NXRA Insights exists to bring clarity to complex technology. We design and build smart systems—software, and AI—that are purposeful, scalable, and built for the real world, not just pitch decks.
+                        ODD MACHINE exists to bring clarity to complex technology. We design and build smart systems—software, and AI—that are purposeful, scalable, and built for the real world, not just pitch decks.
                     </motion.p>
 
                 </motion.div>

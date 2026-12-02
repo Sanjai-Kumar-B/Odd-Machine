@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import SectionWrapper from './common/SectionWrapper';
+import SectionWrapper from '../common/SectionWrapper';
 
 const stats = [
     {
@@ -47,7 +47,7 @@ const AboutUs = () => {
                     transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                     className="text-4xl md:text-6xl font-display text-white mb-4"
                 >
-                    Focused execution. Real progress. <span className="text-gray-400 block mt-2">Consistent results</span>
+                    Focused execution. Real progress. <span className="text-[#ccfc0a] block mt-2">Consistent results</span>
                 </motion.h2>
             </div>
 
@@ -97,7 +97,7 @@ const AboutUs = () => {
                             <span className="text-6xl md:text-7xl font-display font-medium text-white tracking-tighter">
                                 {stat.value}
                             </span>
-                            <div className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all duration-300">
+                            <div className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-[#ccfc0a] group-hover:border-[#ccfc0a] group-hover:text-black group-hover:shadow-[0_0_15px_rgba(204,252,10,0.4)] transition-all duration-300">
 
 
                                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

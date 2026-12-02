@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const Navbar = () => {
+const Navbar = ({ onNavigate, currentPage = 'home' }) => {
     const [isOpen, setIsOpen] = useState(false);
 
     useEffect(() => {
@@ -22,6 +22,24 @@ const Navbar = () => {
         { name: 'Contact', href: '#contact' }
     ];
 
+    const handleLinkClick = (e, href) => {
+        if (!onNavigate) return;
+        if (currentPage === 'projects') {
+            e.preventDefault();
+            if (href === '#projects') {
+                onNavigate('/projects');
+            } else {
+                onNavigate('/', href);
+            }
+        }
+    };
+
+    const handleLogoClick = (e) => {
+        if (!onNavigate) return;
+        e.preventDefault();
+        onNavigate('/');
+    };
+
     return (
         <>
             <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4">
@@ -34,26 +52,34 @@ const Navbar = () => {
 
                         {/* Logo */}
                         <div className="flex items-center pl-5 pr-8">
-                            <a href="#" className="flex items-center gap-2.5 group/logo hover:opacity-100 opacity-90 transition-opacity">
+                            <a href="/" onClick={handleLogoClick} className="flex items-center gap-2.5 group/logo hover:opacity-100 opacity-90 transition-opacity">
                                 <div className="relative flex items-center justify-center">
-                                    <div className="absolute inset-0 bg-white/20 blur-sm rounded-full opacity-0 group-hover/logo:opacity-100 transition-opacity"></div>
-                                    <img src="/Nxra_logo1.svg" alt="NXRA" className="w-8 h-8 object-contain relative z-10" />
+                                    <div className="absolute inset-0 bg-[#ccfc0a]/25 blur-sm rounded-full opacity-0 group-hover/logo:opacity-100 transition-opacity"></div>
+                                    <img src="/odd-machine-logo.svg" alt="ODD MACHINE" className="w-10 h-8 object-contain relative z-10" />
                                 </div>
-                                <span className="text-white font-syne font-bold text-lg tracking-wide">NXRA INSIGHTS</span>
+                                <span className="text-white font-syne font-bold text-lg tracking-wide">ODD MACHINE</span>
                             </a>
                         </div>
 
                         {/* Desktop Menu */}
                         <div className="hidden md:flex items-center space-x-1">
-                            {navLinks.map((item) => (
-                                <a
-                                    key={item.name}
-                                    href={item.href}
-                                    className="px-5 py-2 text-sm font-medium text-gray-400 hover:text-white transition-all duration-300 hover:bg-white/5 rounded-full"
-                                >
-                                    {item.name}
-                                </a>
-                            ))}
+                            {navLinks.map((item) => {
+                                const isActiveProject = currentPage === 'projects' && item.href === '#projects';
+                                return (
+                                    <a
+                                        key={item.name}
+                                        href={item.href}
+                                        onClick={(e) => handleLinkClick(e, item.href)}
+                                        className={`px-5 py-2 text-sm font-medium transition-all duration-300 rounded-full ${
+                                            isActiveProject
+                                                ? 'text-[#ccfc0a] bg-white/10'
+                                                : 'text-gray-400 hover:text-white hover:bg-white/5'
+                                        }`}
+                                    >
+                                        {item.name}
+                                    </a>
+                                );
+                            })}
                         </div>
 
                         {/* Mobile Toggle (CTA Removed) */}
@@ -87,16 +113,26 @@ const Navbar = () => {
                         className="fixed top-28 left-4 right-4 z-40 md:hidden"
                     >
                         <div className="bg-[#0a0a0a]/95 backdrop-blur-2xl ring-1 ring-white/10 rounded-2xl p-4 shadow-2xl space-y-2">
-                            {navLinks.map((item) => (
-                                <a
-                                    key={item.name}
-                                    href={item.href}
-                                    className="block px-4 py-3 text-base font-medium text-gray-400 hover:text-white hover:bg-white/5 rounded-xl transition-colors"
-                                    onClick={() => setIsOpen(false)}
-                                >
-                                    {item.name}
-                                </a>
-                            ))}
+                            {navLinks.map((item) => {
+                                const isActiveProject = currentPage === 'projects' && item.href === '#projects';
+                                return (
+                                    <a
+                                        key={item.name}
+                                        href={item.href}
+                                        className={`block px-4 py-3 text-base font-medium rounded-xl transition-colors ${
+                                            isActiveProject
+                                                ? 'text-[#ccfc0a] bg-white/10'
+                                                : 'text-gray-400 hover:text-white hover:bg-white/5'
+                                        }`}
+                                        onClick={(e) => {
+                                            setIsOpen(false);
+                                            handleLinkClick(e, item.href);
+                                        }}
+                                    >
+                                        {item.name}
+                                    </a>
+                                );
+                            })}
                         </div>
                     </motion.div>
                 )}

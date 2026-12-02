@@ -1,18 +1,18 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-import flutterLogo from '../assets/logos/flutter.svg';
-import reactLogo from '../assets/logos/react.svg';
-import angularLogo from '../assets/logos/angular.svg';
-import javaLogo from '../assets/logos/java.svg';
-import pythonLogo from '../assets/logos/python.svg';
-import nodejsLogo from '../assets/logos/nodejs.svg';
-import typescriptLogo from '../assets/logos/typescript.svg';
-import dockerLogo from '../assets/logos/docker.svg';
-import awsLogo from '../assets/logos/aws.svg';
-import figmaLogo from '../assets/logos/figma.svg';
-import mongodbLogo from '../assets/logos/mongodb.svg';
-import gitLogo from '../assets/logos/git.svg';
+import flutterLogo from '../../assets/logos/flutter.svg';
+import reactLogo from '../../assets/logos/react.svg';
+import angularLogo from '../../assets/logos/angular.svg';
+import javaLogo from '../../assets/logos/java.svg';
+import pythonLogo from '../../assets/logos/python.svg';
+import nodejsLogo from '../../assets/logos/nodejs.svg';
+import typescriptLogo from '../../assets/logos/typescript.svg';
+import dockerLogo from '../../assets/logos/docker.svg';
+import awsLogo from '../../assets/logos/aws.svg';
+import figmaLogo from '../../assets/logos/figma.svg';
+import mongodbLogo from '../../assets/logos/mongodb.svg';
+import gitLogo from '../../assets/logos/git.svg';
 
 const LogoMarquee = () => {
     const logos = [

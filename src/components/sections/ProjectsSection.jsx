@@ -1,5 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import SectionWrapper from '../common/SectionWrapper';
+import { projects } from '../../data/projects';
 
 const sectionVariants = {
   hidden: { opacity: 0, y: 24 },
@@ -33,33 +35,16 @@ const cardVariants = {
   }
 };
 
-const projects = [
-  {
-    id: 1,
-    title: "Nxra InspireIQ",
-    category: "AI / SaaS Platform",
-    image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1965&auto=format&fit=crop",
-    size: "tall"
-  },
-  {
-    id: 2,
-    title: "E-comm Clothing Website",
-    category: "Web Development",
-    image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop",
-    size: "wide"
-  },
-  {
-    id: 3,
-    title: "Medicine delivery App",
-    category: "Mobile App",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop",
-    size: "wide"
-  }
-];
+const featuredProjects = projects.filter((project) => project.featured);
 
-import SectionWrapper from './common/SectionWrapper';
+const ProjectsSection = ({ onViewAll }) => {
+  const handleViewAll = (e) => {
+    if (onViewAll) {
+      e.preventDefault();
+      onViewAll('/projects');
+    }
+  };
 
-const ProjectsSection = () => {
   return (
     <SectionWrapper className="bg-white border-b border-gray-200" id="projects" withNoise={true}>
       {/* Header Grid */}
@@ -72,7 +57,7 @@ const ProjectsSection = () => {
           variants={sectionVariants}
         >
           <span className="text-sm font-medium text-black font-mono mb-6 block">
-                        // Work & Case Studies
+            // Work & Case Studies
           </span>
           <p className="text-2xl md:text-4xl text-black font-display leading-tight">
             We collaborate with our clients from concept to delivery—building technology solutions that are not only well-designed, but engineered to deliver measurable impact.
@@ -80,8 +65,12 @@ const ProjectsSection = () => {
         </motion.div>
 
         <div className="lg:col-span-4 lg:text-right">
-          <a href="#" className="inline-flex items-center gap-2 text-black hover:text-gray-600 transition-colors group">
-            <span className="text-sm uppercase tracking-widest">View all</span>
+          <a
+            href="/projects"
+            onClick={handleViewAll}
+            className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-black text-white hover:bg-[#ccfc0a] hover:text-black hover:shadow-[0_0_20px_rgba(204,252,10,0.35)] transition-all duration-300 group"
+          >
+            <span className="text-xs font-medium uppercase tracking-widest">View all ({projects.length})</span>
             <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
@@ -97,13 +86,19 @@ const ProjectsSection = () => {
         viewport={{ once: true, margin: "-100px" }}
         variants={gridVariants}
       >
-        {projects.map((project, index) => (
+        {featuredProjects.map((project, index) => (
           <motion.div
             key={project.id}
             variants={cardVariants}
             whileHover={{ y: -4, transition: { duration: 0.2 } }}
-            // First item spans 2 rows, others span 1 row
-            className={`group relative rounded-[2rem] overflow-hidden cursor-pointer ${index === 0 ? 'lg:row-span-2 lg:h-full' : 'h-full'}`}
+            onClick={handleViewAll}
+            className={`group relative rounded-[2rem] overflow-hidden cursor-pointer ${
+              index === 0
+                ? 'lg:row-span-2 lg:h-full'
+                : index === 3
+                ? 'lg:col-span-2 h-full'
+                : 'h-full'
+            }`}
           >
             <img
               src={project.image}
@@ -112,17 +107,20 @@ const ProjectsSection = () => {
             />
 
             {/* Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 transition-opacity duration-300"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/15 opacity-90 transition-opacity duration-300"></div>
 
             {/* Content */}
-            <div className="absolute inset-x-0 bottom-0 p-8 flex justify-between items-end">
+            <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4">
               <div>
-                <h3 className="text-2xl md:text-3xl font-display text-white mb-2 transform bg-clip-text">
+                <span className="inline-block text-xs font-mono uppercase tracking-wider text-[#ccfc0a] mb-2">
+                  {project.client}
+                </span>
+                <h3 className="text-2xl md:text-3xl font-display text-white">
                   {project.title}
                 </h3>
               </div>
-              <div className="text-right">
-                <span className="text-sm text-gray-300 bg-white/10 px-3 py-1 rounded-full backdrop-blur-md border border-white/10">
+              <div className="sm:text-right shrink-0">
+                <span className="text-xs md:text-sm text-gray-200 bg-white/10 px-3 py-1 rounded-full backdrop-blur-md border border-white/10">
                   {project.category}
                 </span>
               </div>

@@ -52,7 +52,7 @@ const SocialButton = () => (
     </button>
 );
 
-import SectionWrapper from './common/SectionWrapper';
+import SectionWrapper from '../common/SectionWrapper';
 
 const TeamSection = () => {
     return (
@@ -66,7 +66,7 @@ const TeamSection = () => {
                     Our Amazing Team
                 </div>
                 <h2 className="text-4xl md:text-6xl font-display text-white mb-4">
-                    Get to Know <span className="text-gray-500 italic font-light">Us</span>
+                    Get to Know <span className="text-[#ccfc0a] italic font-light">Us</span>
                 </h2>
                 <p className="text-gray-400 max-w-lg mx-auto">
                     Everything you need to collaborate, create, and scale, all in one place.

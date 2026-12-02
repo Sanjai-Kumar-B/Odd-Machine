@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-import SectionWrapper from './common/SectionWrapper';
+import SectionWrapper from '../common/SectionWrapper';
 
 const WhyChooseMe = () => {
     // Determine card style based on index (Alternating Black/White)
@@ -45,7 +45,7 @@ const WhyChooseMe = () => {
                 </div>
 
                 <h2 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight mb-4 text-black">
-                    Why Partner With <span className="text-gray-500">NXRA Insights</span>
+                    Why Partner With <span className="bg-black text-[#ccfc0a] px-3 py-1 rounded-xl inline-block shadow-sm">ODD MACHINE</span>
                 </h2>
                 <p className="text-gray-600 text-lg">
                     Built on clarity, execution, and responsibility
@@ -78,7 +78,7 @@ const WhyChooseMe = () => {
                             <div className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-10 text-center md:text-left">
                                 {/* Icon - Always Tick Mark now */}
                                 <div className={`flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center border shadow-sm ${isBlackCard
-                                    ? 'bg-white/10 border-white/10 text-white'
+                                    ? 'bg-white/10 border-white/10 text-[#ccfc0a]'
                                     : 'bg-white border-gray-100 text-gray-500' /* Grey text for tick on white card */
                                     }`}>
                                     <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">

@@ -31,7 +31,7 @@ const services = [
     }
 ];
 
-import SectionWrapper from './common/SectionWrapper';
+import SectionWrapper from '../common/SectionWrapper';
 
 const ServicesSection = () => {
     const [activeId, setActiveId] = useState("02"); // Default active item (Middle one usually looks balanced)
@@ -86,7 +86,7 @@ const ServicesSection = () => {
 
                                     {/* Link/ID & Hover Line */}
                                     <div className="flex justify-between items-start">
-                                        <span className="text-white/60 font-mono text-sm tracking-widest border border-white/20 px-2 py-1 rounded">
+                                        <span className={`font-mono text-sm tracking-widest px-2 py-1 rounded transition-colors duration-300 ${isActive ? 'text-[#ccfc0a] border border-[#ccfc0a]/40 bg-[#ccfc0a]/10' : 'text-white/60 border border-white/20'}`}>
                                             {service.id}
                                         </span>
 

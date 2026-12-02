@@ -61,7 +61,7 @@ const FAQItem = ({ item, isOpen, onClick }) => {
     );
 };
 
-import SectionWrapper from './common/SectionWrapper';
+import SectionWrapper from '../common/SectionWrapper';
 
 const FAQSection = () => {
     const [openIndex, setOpenIndex] = useState(0);
@@ -81,7 +81,7 @@ const FAQSection = () => {
                     FAQ's
                 </div>
                 <h2 className="text-4xl md:text-5xl font-display text-black mb-4">
-                    Frequently Asked <span className="text-gray-400 italic">Questions</span>
+                    Frequently Asked <span className="bg-black text-[#ccfc0a] px-3 py-0.5 rounded-xl italic inline-block shadow-sm">Questions</span>
                 </h2>
                 <p className="text-gray-500">
 
@@ -103,7 +103,7 @@ const FAQSection = () => {
                     <p className="text-gray-500 text-sm mb-8 leading-relaxed">
                         Still have questions? Feel free to get in touch with us today!
                     </p>
-                    <button className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-black border border-transparent rounded-xl text-white text-sm font-medium hover:bg-[#6366f1] hover:border-[#6366f1] transition-all duration-300">
+                    <button className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-black border border-transparent rounded-xl text-white text-sm font-medium hover:bg-[#ccfc0a] hover:border-[#ccfc0a] hover:text-black hover:shadow-[0_0_20px_rgba(204,252,10,0.35)] transition-all duration-300">
 
 
                         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
